@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Systems Hub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #ffffff;
+      color: #000;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Watermark Logo */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 700px;
+      height: 700px;
+      background: url('logo.png') no-repeat center;
+      background-size: contain;
+      transform: translate(-50%, -50%);
+      opacity: 0.05;
+      z-index: 0;
+    }
+
+    h1 {
+      text-align: center;
+      padding-top: 60px;
+      font-size: 40px;
+      letter-spacing: 2px;
+      z-index: 1;
+      position: relative;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      width: 85%;
+      max-width: 1100px;
+      margin: 60px auto;
+      z-index: 1;
+      position: relative;
+    }
+
+    .card {
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(0,0,0,0.15);
+      border-radius: 20px;
+      padding: 25px;
+      transition: 0.3s;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 22px;
+    }
+
+    .card p {
+      font-size: 14px;
+      line-height: 1.6;
+      opacity: 0.8;
+    }
+
+    .btn {
+      margin-top: 20px;
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 2px solid black;
+      background: black;
+      color: white;
+      font-weight: bold;
+      font-size: 13px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: white;
+      color: black;
+    }
+
+    footer {
+      text-align: center;
+      margin: 40px 0;
+      font-size: 12px;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Systems Dashboard</h1>
+
+  <div class="container">
+
+    <!-- GHL Pipeline SOP -->
+    <div class="card" onclick="goTo('https://importantfiles.github.io/GHLPipelineSOP/')">
+      <h2>GHL Pipeline SOP</h2>
+      <p>
+        A structured walkthrough of the full pipeline process used in GHL. 
+        Covers each stage from onboarding to refunds with clear responsibilities, 
+        workflows, and action steps. Designed to standardize operations and 
+        ensure consistency across account management.
+      </p>
+      <div class="btn">Open</div>
+    </div>
+
+    <!-- Velantra Guide -->
+    <div class="card" onclick="goTo('https://importantfiles.github.io/VelantraGuide/')">
+      <h2>Velantra Guide</h2>
+      <p>
+        A complete reference for understanding Velantra systems and processes. 
+        Includes platform navigation, system behaviors, and key guidelines to 
+        help users manage accounts, interpret performance, and operate efficiently.
+      </p>
+      <div class="btn">Open</div>
+    </div>
+
+    <!-- RCS Guide -->
+    <div class="card" onclick="goTo('https://importantfiles.github.io/RCSGuide/')">
+      <h2>RCS Guide</h2>
+      <p>
+        A focused guide on the RCS system covering setup, usage, and core logic. 
+        Provides clarity on how the system functions, what to expect from performance, 
+        and how to properly handle monitoring and client communication.
+      </p>
+      <div class="btn">Open</div>
+    </div>
+
+  </div>
+
+  <footer>
+    Internal Systems Access
+  </footer>
+
+  <script>
+    function goTo(url) {
+      window.location.href = url;
+    }
+  </script>
+
+</body>
+</html>
